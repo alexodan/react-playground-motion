@@ -50,8 +50,8 @@ const MagneticProvider = ({ children }: MagnetProviderProps) => {
           console.log(props);
           setTarget(props);
           if (!props) {
-            const x = target?.x + target?.width / 2 - 25;
-            const y = target?.y + target?.height / 2 - 25;
+            const x = (target?.x ?? 0) + (target?.width ?? 0) / 2 - 25;
+            const y = (target?.y ?? 0) + (target?.height ?? 0) / 2 - 25;
             setShrink({ x, y });
             setTimeout(() => {
               setShrink(undefined);
