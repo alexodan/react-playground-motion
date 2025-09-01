@@ -1,0 +1,109 @@
+body {
+  cursor: none;
+  min-height: 100vh;
+}
+
+.cursor-border {
+  pointer-events: none;
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: transparent;
+  transform: translate(calc(var(--x)), calc(var(--y)));
+  /* transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275); */
+  transition-property: var(--properties);
+  transition-duration: 500ms;
+
+  /* border: 1px dashed white; */
+
+  /* animation: rotation 1.5s infinite linear; */
+  /* transform-origin: calc(var(--x) + 26px) calc(var(--y) + 26px); */
+}
+
+.cursor-border div:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: 5px;
+  border-top: 2px solid #aaa;
+  position: absolute;
+}
+.cursor-border div:nth-child(1)::after {
+  height: 5px;
+  top: 0;
+  left: 0;
+  border-left: 2px solid #aaa;
+  content: "";
+  position: absolute;
+}
+.cursor-border div:nth-child(2) {
+  top: 0;
+  right: 0;
+  width: 5px;
+  border-top: 2px solid #aaa;
+  position: absolute;
+}
+.cursor-border div:nth-child(2)::after {
+  height: 5px;
+  top: 0;
+  right: 0;
+  border-right: 2px solid #aaa;
+  content: "";
+  position: absolute;
+}
+.cursor-border div:nth-child(3) {
+  bottom: 0;
+  right: 0;
+  width: 5px;
+  border-bottom: 2px solid #aaa;
+  position: absolute;
+}
+.cursor-border div:nth-child(3)::after {
+  height: 5px;
+  bottom: 0;
+  right: 0;
+  border-right: 2px solid #aaa;
+  content: "";
+  position: absolute;
+}
+.cursor-border div:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  border-bottom: 2px solid #aaa;
+  position: absolute;
+}
+.cursor-border div:nth-child(4)::after {
+  height: 5px;
+  bottom: 0;
+  left: 0;
+  border-left: 2px solid #aaa;
+  content: "";
+  position: absolute;
+}
+
+@keyframes rotation {
+  to {
+    /* transform: translate(calc(var(--x)), calc(var(--y))); */
+    rotate: 360deg;
+  }
+}
+
+@keyframes rotationToZero {
+  to {
+    rotate: 0deg;
+  }
+}
+
+.cursor-dot {
+  pointer-events: none;
+  width: 6px;
+  height: 6px;
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  transform: translate(calc(var(--x) - 2px), calc(var(--y) - 2px));
+  left: 0;
+  top: 0;
+}
